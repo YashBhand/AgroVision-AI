@@ -1,418 +1,243 @@
-\# 🌱 AgroVision AI
+# 🌱 AgroVision AI
 
-\### AI-Powered Plant Disease Detection Using Deep Learning
+### AI-Powered Plant Disease Detection Using Deep Learning
 
+AgroVision AI is an AI-powered plant disease detection application that analyzes plant leaf images and predicts their health category using **MobileNetV2 Transfer Learning**.
 
+The application provides disease predictions, confidence scores, disease information, general management guidance, prediction history, and visual explanations using **Grad-CAM**.
 
-AgroVision AI is a deep-learning-based plant disease classification application that analyzes leaf images and predicts one of 15 selected plant health categories using MobileNetV2 transfer learning.
+🌐 **Live Application:** https://agrovision-ai-yash.streamlit.app
 
+📂 **GitHub Repository:** https://github.com/YashBhand/AgroVision-AI
 
+> **Disclaimer:** This project is an educational prototype. Its predictions are not a substitute for professional agricultural diagnosis.
 
-The application also provides prediction confidence, disease information, general management guidance, prediction history, and Grad-CAM visual explanations.
+---
 
+## 🚀 Key Features
 
+- **Plant Disease Classification:** Identifies 15 plant health categories across Pepper, Potato, and Tomato.
+- **Deep Learning:** Uses a pretrained MobileNetV2 model with transfer learning.
+- **Prediction Confidence:** Displays prediction confidence and the top three predictions.
+- **Explainable AI:** Uses Grad-CAM heatmaps to visualize image regions contributing to predictions.
+- **Disease Information:** Provides general information about predicted conditions.
+- **Management Guidance:** Displays general educational management recommendations.
+- **Prediction History:** Maintains prediction history during the current application session.
+- **Interactive Dashboard:** Provides an easy-to-use Streamlit interface.
 
-\*\*This is an educational prototype, not a substitute for professional agricultural diagnosis.\*\*
+---
 
+## 🧠 Model Performance
 
+The selected original MobileNetV2 model was evaluated on a held-out PlantVillage test dataset.
 
-\---
-
-
-
-\## 🚀 Key Features
-
-
-
-\- \*\*Plant Disease Classification:\*\* Predicts 15 plant disease and healthy-leaf categories.
-
-\- \*\*Deep Learning:\*\* Uses MobileNetV2 with transfer learning.
-
-\- \*\*Prediction Confidence:\*\* Displays model confidence and top predictions.
-
-\- \*\*Explainable AI:\*\* Generates Grad-CAM heatmaps to visualize regions contributing to predictions.
-
-\- \*\*Disease Information:\*\* Provides general information and management guidance.
-
-\- \*\*Prediction History:\*\* Keeps predictions during the current application session.
-
-\- \*\*Interactive Dashboard:\*\* Built with Streamlit.
-
-
-
-\## 🧠 Model Performance
-
-
-
-The selected original MobileNetV2 model achieved the following results on the held-out PlantVillage test dataset:
-
-
-
-| Metric | Result |
-
+| Evaluation Metric | Result |
 |---|---:|
-
-| Test Accuracy | 91.38% |
-
+| Test Accuracy | **91.38%** |
 | Macro Precision | 90.43% |
-
 | Macro Recall | 91.35% |
-
 | Macro F1-Score | 90.77% |
-
 | Input Image Size | 224 × 224 |
-
 | Number of Classes | 15 |
 
+The original MobileNetV2 model was selected over the augmented training experiment because it achieved higher test accuracy.
 
+**Important:** These metrics represent performance on the PlantVillage test split. They do not guarantee equivalent performance on real-world plant photographs.
 
-The original MobileNetV2 model was selected over the augmented experiment based on its higher test accuracy.
+---
 
+## 🌿 Supported Plant Categories
 
+The model supports 15 categories across three plant types.
 
-These results represent performance on the PlantVillage test split and do not guarantee equivalent performance on real-world photographs.
+### Pepper
+- Bacterial Spot
+- Healthy
 
+### Potato
+- Early Blight
+- Late Blight
+- Healthy
 
+### Tomato
+- Bacterial Spot
+- Early Blight
+- Late Blight
+- Leaf Mold
+- Septoria Leaf Spot
+- Spider Mites
+- Target Spot
+- Yellow Leaf Curl Virus
+- Mosaic Virus
+- Healthy
 
-\## 🌿 Supported Plant Categories
+---
 
+## 🛠️ Technology Stack
 
+| Technology | Purpose |
+|---|---|
+| Python 3.11 | Main programming language |
+| TensorFlow / Keras | Deep learning framework |
+| MobileNetV2 | Transfer learning model |
+| Streamlit | Interactive web application |
+| OpenCV | Image processing |
+| NumPy | Numerical operations |
+| Pandas | Data handling |
+| Scikit-learn | Model evaluation |
+| Matplotlib / Seaborn | Data visualization |
+| Grad-CAM | Model explainability |
+| Git / GitHub | Version control and source code hosting |
+| Streamlit Community Cloud | Application deployment |
 
-The model supports 15 categories covering three plant types:
+---
 
-
-
-\*\*Pepper\*\*
-
-\- Bacterial Spot
-
-\- Healthy
-
-
-
-\*\*Potato\*\*
-
-\- Early Blight
-
-\- Late Blight
-
-\- Healthy
-
-
-
-\*\*Tomato\*\*
-
-\- Bacterial Spot
-
-\- Early Blight
-
-\- Late Blight
-
-\- Leaf Mold
-
-\- Septoria Leaf Spot
-
-\- Spider Mites
-
-\- Target Spot
-
-\- Yellow Leaf Curl Virus
-
-\- Mosaic Virus
-
-\- Healthy
-
-
-
-\## 🛠️ Technology Stack
-
-
-
-\- Python 3.11
-
-\- TensorFlow and Keras
-
-\- MobileNetV2
-
-\- Streamlit
-
-\- OpenCV
-
-\- NumPy
-
-\- Pandas
-
-\- Scikit-learn
-
-\- Matplotlib and Seaborn
-
-\- Grad-CAM
-
-
-
-\## 📂 Project Structure
-
-
+## 📂 Project Structure
 
 ```text
-
 AgroVision-AI/
-
 │
-
 ├── app/
-
 │   └── app.py
-
 │
-
-├── data/
-
-│   └── PlantVillage/
-
-│
-
 ├── models/
-
-│   ├── best\_mobilenet\_model.keras
-
-│   └── class\_names.json
-
+│   ├── best_mobilenet_model.keras
+│   └── class_names.json
 │
-
-├── notebooks/
-
-│
-
 ├── reports/
-
-│   ├── class\_distribution.png
-
-│   ├── mobilenet\_classification\_report.txt
-
-│   ├── mobilenet\_confusion\_matrix.png
-
-│   └── mobilenet\_model\_comparison.txt
-
+│   ├── class_distribution.png
+│   ├── mobilenet_classification_report.txt
+│   ├── mobilenet_confusion_matrix.png
+│   ├── mobilenet_model_comparison.txt
+│   ├── cnn_classification_report.txt
+│   ├── cnn_confusion_matrix.png
+│   ├── mobilenet_augmented_classification_report.txt
+│   └── mobilenet_augmented_confusion_matrix.png
 │
-
 ├── src/
-
-│   ├── analyze\_dataset.py
-
-│   ├── evaluate\_cnn.py
-
-│   ├── evaluate\_mobilenet.py
-
+│   ├── analyze_dataset.py
+│   ├── evaluate_cnn.py
+│   ├── evaluate_mobilenet.py
 │   ├── gradcam.py
-
-│   ├── preprocess\_data.py
-
-│   ├── train\_cnn.py
-
-│   └── train\_mobilenet.py
-
+│   ├── preprocess_data.py
+│   ├── train_cnn.py
+│   └── train_mobilenet.py
 │
-
 ├── .gitignore
-
 ├── README.md
-
 └── requirements.txt
-
 ```
 
+The PlantVillage dataset and virtual environment are excluded from the GitHub repository to avoid uploading large files.
 
+---
 
-\## ⚙️ Installation and Setup
+## ⚙️ Installation and Setup
 
-
-
-\### 1. Clone the repository
-
-
+### 1. Clone the repository
 
 ```bash
-
 git clone https://github.com/YashBhand/AgroVision-AI.git
-
 cd AgroVision-AI
-
 ```
 
-
-
-\### 2. Create a virtual environment
-
-
+### 2. Create a virtual environment
 
 ```bash
-
 python -m venv venv
-
 ```
 
+### 3. Activate the environment
 
-
-\### 3. Activate the environment
-
-
-
-\*\*Windows:\*\*
-
-
+**Windows:**
 
 ```bash
-
-venv\\Scripts\\activate
-
+venv\Scripts\activate
 ```
 
-
-
-\### 4. Install dependencies
-
-
+### 4. Install dependencies
 
 ```bash
-
 pip install -r requirements.txt
-
 ```
 
+### 5. Download the dataset
 
+This project uses the PlantVillage dataset.
 
-\### 5. Download the dataset
-
-
-
-The project uses the PlantVillage dataset.
-
-
-
-Dataset source:
-
-
-
+**Dataset source:**  
 https://www.kaggle.com/datasets/emmarex/plantdisease
-
-
 
 For training and evaluation, extract the dataset so that the class folders are available under:
 
-
-
 ```text
-
 data/PlantVillage/PlantVillage/
-
 ```
 
+The dataset is not included in this repository.
 
-
-The dataset is not included in this GitHub repository.
-
-
-
-\### 6. Run the application
-
-
+### 6. Run the application
 
 ```bash
-
 streamlit run app/app.py
-
 ```
 
-
-
-Open the local application at:
-
-
+Open the application in your browser:
 
 ```text
-
 http://localhost:8501
-
 ```
 
+The trained MobileNetV2 model and class names are already included in the repository. Therefore, the application does not need to retrain the model to make predictions.
 
+---
 
-The selected trained model and class names are included in the repository, so the application does not need to retrain the model to make predictions.
+## 📊 Model Evaluation Reports
 
+The `reports/` directory contains evaluation results and visualizations, including:
 
+- CNN classification report
+- CNN confusion matrix
+- MobileNetV2 classification report
+- MobileNetV2 confusion matrix
+- Augmented MobileNetV2 evaluation results
+- Model comparison results
+- Dataset class distribution visualization
 
-\## 📊 Model Evaluation Reports
+These reports provide insights into model performance across the supported plant categories.
 
+---
 
+## 🧠 Explainable AI — Grad-CAM
 
-The `reports/` directory contains:
+AgroVision AI integrates **Gradient-weighted Class Activation Mapping (Grad-CAM)** to provide visual explanations of model predictions.
 
+Grad-CAM generates heatmaps that highlight image regions contributing positively to the selected prediction.
 
+This feature helps users inspect model behavior. However, highlighted regions do not prove that a particular area is infected or that the prediction is correct.
 
-\- MobileNetV2 classification report
+---
 
-\- MobileNetV2 confusion matrix
+## ⚠️ Limitations and Disclaimer
 
-\- CNN classification report
-
-\- CNN confusion matrix
-
-\- Model comparison results
-
-\- Dataset class distribution visualization
-
-
-
-\## 🧠 Explainable AI — Grad-CAM
-
-
-
-Grad-CAM (Gradient-weighted Class Activation Mapping) generates heatmaps that highlight image regions contributing positively to the selected prediction.
-
-
-
-These visualizations help inspect model behavior but do not prove that a highlighted region is infected.
-
-
-
-\## ⚠️ Limitations and Disclaimer
-
-
-
-\- The model is trained on PlantVillage images.
-
-\- Only 15 predefined categories are supported.
-
-\- Predictions on unfamiliar plants may be incorrect.
-
-\- Real-world photographs may differ from training images in lighting, background, image quality, and leaf orientation.
-
-\- Confidence scores are not guarantees of prediction correctness.
-
-\- Management guidance is general educational information.
-
-
+- The model is trained using PlantVillage images.
+- Only 15 predefined plant health categories are supported.
+- Predictions on unfamiliar plant species may be incorrect.
+- Real-world photographs may differ from training images in lighting, background, image quality, and leaf orientation.
+- Confidence scores do not guarantee prediction correctness.
+- Management guidance is general educational information.
+- The application is not a replacement for professional agricultural diagnosis.
 
 Always consult a qualified agricultural expert before making treatment decisions.
 
+---
 
+## 👨‍💻 Author
 
-\## 👨‍💻 Author
-
-
-
-\*\*Yash Bhand\*\*
-
-
+**Yash Bhand**
 
 GitHub: https://github.com/YashBhand
 
-
-
-\---
-
-
+---
 
 ⭐ If you find this project interesting, consider giving the repository a star!
-
