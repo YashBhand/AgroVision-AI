@@ -27,6 +27,26 @@ The application provides disease predictions, confidence scores, disease informa
 
 ---
 
+## 🖥️ Application Screenshots
+
+### 1. Dashboard
+
+![AgroVision AI Dashboard](screenshots/dashboard.png)
+
+### 2. Disease Detection
+
+![Disease Detection](screenshots/disease_detection.png)
+
+### 3. Prediction Result
+
+![Prediction Result](screenshots/prediction_result.png)
+
+### 4. Grad-CAM Visualization
+
+![Grad-CAM Visualization](screenshots/gradcam.png)
+
+---
+
 ## 🧠 Model Performance
 
 The selected original MobileNetV2 model was evaluated on a held-out PlantVillage test dataset.
@@ -113,6 +133,12 @@ AgroVision-AI/
 │   ├── cnn_confusion_matrix.png
 │   ├── mobilenet_augmented_classification_report.txt
 │   └── mobilenet_augmented_confusion_matrix.png
+│
+├── screenshots/
+│   ├── dashboard.png
+│   ├── disease_detection.png
+│   ├── prediction_result.png
+│   └── gradcam.png
 │
 ├── src/
 │   ├── analyze_dataset.py
