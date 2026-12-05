@@ -1,0 +1,6 @@
+MOBILENETV2 MODEL COMPARISON
+
+Original MobileNetV2: Accuracy = 91.38%, Loss = 0.2708
+Augmented MobileNetV2: Accuracy = 88.53%, Loss = 0.3660
+
+Accuracy difference (Augmented - Original): -2.84 percentage points
